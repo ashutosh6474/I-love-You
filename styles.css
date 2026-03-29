@@ -1,0 +1,530 @@
+/*
+    IMPORTANT: Do NOT remove or modify the copyright/attribution link
+    ("By- Vishal Agrahari") in `index.html` without explicit permission from
+    the author. This attribution must remain visible in all distributed copies.
+    To request permission, licensing, or commercial use contact:
+    https://nishudigitalsolutions.in/
+*/
+
+:root {
+    --bg: #fff7fb;
+    --card: #fff;
+    --accent: #ff4d94;
+    --muted: #666
+}
+
+* {
+    box-sizing: border-box;
+    font-family: system-ui, Segoe UI, Roboto, 'Helvetica Neue', Arial
+}
+
+/* soft lovable background: tiled faint hearts over the existing pastel gradient */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'><path d='M75 40 C75 20 50 0 37.5 15 C25 0 0 20 0 40 C0 77.5 37.5 95 75 120 C112.5 95 150 77.5 150 40 C150 20 125 0 112.5 15 C100 0 75 20 75 40 Z' fill='%23ff4d94' opacity='0.06' style='transform-box:fill-box;transform-origin:center;'><animateTransform attributeName='transform' type='scale' values='1 1;1.18 1.18;0.98 0.98;1.06 1.06;1 1' keyTimes='0;0.25;0.4;0.6;1' dur='1.2s' repeatCount='indefinite' /></path></svg>") repeat,
+        linear-gradient(180deg, #fff 0%, #ffeef8 100%);
+    /* first layer is the SVG tile, size it to be a pleasant repeat; second layer is the gradient */
+    /* smaller tiled hearts for a subtler background */
+    background-size: 110px 88px, cover;
+    background-position: center top, center top;
+}
+
+.card {
+    width: min(760px, 94vw);
+    background: var(--card);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    text-align: center
+}
+
+h1 {
+    margin: 0 0 18px;
+    font-size: 28px;
+    color: #222
+}
+
+p.subtitle {
+    color: var(--muted);
+    margin: 0 0 24px
+}
+
+.heart {
+    font-size: 28px;
+    color: var(--accent);
+    margin-left: 8px;
+    display: inline-block;
+    transform-origin: center center;
+    animation: beat 1200ms infinite
+}
+
+.btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 12px
+}
+
+button.btn {
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 600
+}
+
+button.yes {
+    background: linear-gradient(90deg, #ff7ab6, #ff4d94);
+    color: #fff
+}
+
+button.no {
+    background: #f0f0f0;
+    color: #333
+}
+
+/* modal */
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 40;
+}
+
+.overlay.show {
+    display: flex
+}
+
+.modal {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: clamp(300px, 80vw, 520px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(10px) scale(.98);
+    opacity: 0;
+    transition: transform 260ms cubic-bezier(.2, .9, .3, 1), opacity 260ms
+}
+
+.overlay.show .modal {
+    transform: translateY(0) scale(1);
+    opacity: 1
+}
+
+.modal h2 {
+    margin: 0 0 12px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px
+}
+
+.grid input,
+.grid textarea {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%
+}
+
+.full {
+    grid-column: 1/-1
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 12px
+}
+
+.note {
+    margin-top: 18px;
+    padding: 18px;
+    background: linear-gradient(90deg, #fff0f6, #fff);
+    border-radius: 12px;
+    color: #222;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: noteIn 420ms forwards
+}
+
+/* interactive tweaks */
+button.btn {
+    transition: transform 200ms, box-shadow 180ms, background 180ms
+}
+
+button.btn:active {
+    transform: translateY(2px) scale(.995)
+}
+
+button.yes:hover {
+    box-shadow: 0 8px 20px rgba(255, 77, 148, 0.18)
+}
+
+button.no:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08)
+}
+
+@keyframes beat {
+    0% {
+        transform: scale(1)
+    }
+
+    25% {
+        transform: scale(1.18)
+    }
+
+    40% {
+        transform: scale(.98)
+    }
+
+    60% {
+        transform: scale(1.06)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+@keyframes noteIn {
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+/* responsive */
+@media(max-width:520px) {
+    .grid {
+        grid-template-columns: 1fr
+    }
+
+    .btns {
+        flex-direction: column-reverse
+    }
+
+    .card {
+        padding: 20px
+    }
+}
+
+/* floating audio enable button */
+.audio-prompt {
+    position: fixed;
+    right: 18px;
+    top: 18px;
+    background: linear-gradient(90deg, #ff7ab6, #ff4d94);
+    color: #fff;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    z-index: 80
+}
+
+.audio-arrow {
+    position: fixed;
+    right: 86px;
+    top: 14px;
+    display: none;
+    pointer-events: none;
+    z-index: 79
+}
+
+.audio-arrow svg {
+    display: block;
+    width: 120px;
+    height: 56px
+}
+
+.audio-heart {
+    position: fixed;
+    right: 110px;
+    top: 20px;
+    font-size: 10px;
+    animation: floatHeart 1200ms infinite;
+    transform-origin: center
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) scale(1)
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.08)
+    }
+
+    100% {
+        transform: translateY(0) scale(1)
+    }
+}
+
+/* hearts background */
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0
+}
+
+.hearts-container .heart-bubble {
+    position: absolute;
+    bottom: -40px;
+    left: 0;
+    font-size: 20px;
+    opacity: 0;
+    transform: translateY(0) scale(1);
+    animation: floatUp linear forwards
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.8)
+    }
+
+    10% {
+        opacity: 0.9
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-120vh) scale(1.2)
+    }
+}
+
+/* Prevent selection/copy on page (but allow in inputs) */
+/* block text selection on page to discourage copy */
+body,
+.card,
+.note,
+h1,
+p,
+.subtitle {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+
+/* allow user interactions in form fields */
+input,
+textarea,
+select {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+}
+
+/* beat visual styles */
+/* bottom full-width beat visual (spectrum / bars) */
+/* hidden by default; shown when audio is playing by adding .playing */
+#beat {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 120px;
+    display: none;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 10px 10px;
+    pointer-events: none;
+    z-index: 110
+}
+
+/* narrow bars spread across full width */
+#beat .bar {
+    width: 6px;
+    background: linear-gradient(180deg, rgba(255, 77, 148, 0.98), #ff4d94);
+    border-radius: 8px;
+    transform-origin: bottom center;
+    animation: beatAnim 900ms infinite ease-in-out;
+    animation-play-state: paused;
+    opacity: 0.98
+}
+
+/* stagger durations for a lively pattern */
+#beat .bar:nth-child(odd) {
+    animation-duration: 820ms
+}
+
+#beat .bar:nth-child(3n) {
+    animation-duration: 700ms
+}
+
+#beat .bar:nth-child(4n) {
+    animation-duration: 980ms
+}
+
+#beat.playing {
+    display: flex
+}
+
+#beat.playing .bar {
+    animation-play-state: running
+}
+
+@keyframes beatAnim {
+    0% {
+        transform: scaleY(0.2)
+    }
+
+    20% {
+        transform: scaleY(1.2)
+    }
+
+    40% {
+        transform: scaleY(0.55)
+    }
+
+    60% {
+        transform: scaleY(1.35)
+    }
+
+    80% {
+        transform: scaleY(0.5)
+    }
+
+    100% {
+        transform: scaleY(0.25)
+    }
+}
+
+/* subtle soft background so bars read on all backgrounds */
+#beat::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 235, 245, 0.95));
+    pointer-events: none
+}
+
+/* Mobile-specific responsive tweaks */
+@media (max-width:480px) {
+    .card {
+        width: 94vw;
+        padding: 14px;
+        border-radius: 12px
+    }
+
+    h1 {
+        font-size: 20px
+    }
+
+    p.subtitle {
+        font-size: 14px;
+        margin-bottom: 12px
+    }
+
+    .btns {
+        gap: 10px
+    }
+
+    button.btn {
+        padding: 12px 18px;
+        font-size: 16px;
+        border-radius: 12px
+    }
+
+    .modal {
+        width: calc(100vw - 32px);
+        padding: 16px;
+        border-radius: 10px
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 8px
+    }
+
+    .grid input,
+    .grid textarea {
+        padding: 12px
+    }
+
+    .actions {
+        flex-direction: column-reverse;
+        align-items: stretch
+    }
+
+    .audio-prompt {
+        right: 12px;
+        top: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 20px
+    }
+
+    #playPauseBtn {
+        width: 40px !important;
+        height: 40px !important;
+        bottom: 80px;
+        font-size: 20px
+    }
+
+    /* place play/pause at top center on small screens */
+    #playPauseBtn {
+        left: 50%;
+        transform: translateX(-50%);
+        top: 12px;
+        bottom: 5px;
+        z-index: 230
+    }
+
+    #beat {
+        height: 64px;
+        padding: 6px
+    }
+
+    #beat .bar {
+        width: 4px
+    }
+
+    .hearts-container .heart-bubble {
+        font-size: 14px
+    }
+
+    .overlay .modal {
+        max-height: calc(100vh - 40px);
+        overflow: auto
+    }
+
+    #copyrightLink {
+        font-size: 12px;
+        padding: 6px 8px
+    }
+
+    /* larger touch target for yes/no */
+    .btns .btn {
+        min-width: 120px
+    }
+
+    /* ensure form modal fills width nicely on small screens */
+    .overlay {
+        align-items: flex-end;
+        padding-bottom: 12px;
+        margin-bottom: 50px;
+    }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal</title>
+    <!-- inline heart favicon (data URL SVG) -->
+    <link rel="icon"
+        href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='100%25' height='100%25' fill='%23ff4d94'/><path d='M32 56s24-16 24-30a12 12 0 0 0-24-8 12 12 0 0 0-24 8c0 14 24 30 24 30z' fill='%23ffffff'/></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!--
+        IMPORTANT: Do NOT remove or modify the copyright/attribution link
+        ("By- Ashutosh Chaturvedi") without explicit permission from the author.
+        
+    -->
+    <a id="copyrightLink" href="https://nishudigitalsolutions.in/" target="_blank" rel="noopener"
+        style="position:fixed;left:12px;top:10px;z-index:220;color:#6b6b6b;font-weight:700;text-decoration:none;font-size:13px;background:rgba(255,255,255,0.72);padding:6px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)">By-
+         Ashutosh Chaturvedi</a>
+    <div id="audioPrompt" class="audio-prompt" title="Enable sound" style="display:none">🔊</div>
+    <!-- Play / Pause control for current music (bottom-centered over the beat) -->
+    <div id="playPauseBtn" class="audio-prompt" title="Play / Pause" aria-pressed="false"
+        style="position:fixed;left:50%;transform:translateX(-50%);display:none;margin-top:0;z-index:130;width:64px;height:64px;font-size:20px;">
+        ▶️</div>
+
+    <!-- Pause last played file-based audio 
+    <div id="pauseLastBtn" class="audio-prompt" title="Pause last played" style="display:flex;margin-top:58px;right:86px">⏸</div>
+    -->
+    <div id="audioArrow" class="audio-arrow" style="display:none">
+        <!-- Simple straight arrow with floating heart -->
+        <svg width="120" height="56" viewBox="0 0 120 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="6" y1="28" x2="96" y2="28" stroke="#ff4d94" stroke-width="4" stroke-linecap="round" />
+            <polygon points="106,28 96,22 96,34" fill="#ff4d94" />
+        </svg>
+        <div class="audio-heart"><b>Play Music First❤️</b></div>
+    </div>
+    <!-- floating hearts background -->
+    <div id="hearts" class="hearts-container" aria-hidden="true"></div>
+    <!-- beat visual (spectrum) -->
+    <div id="beat" aria-hidden="true">
+        <!-- spread many narrow bars across full width (more bars, taller) -->
+        <div class="bar" style="height:36px"></div>
+        <div class="bar" style="height:48px"></div>
+        <div class="bar" style="height:28px"></div>
+        <div class="bar" style="height:56px"></div>
+        <div class="bar" style="height:40px"></div>
+        <div class="bar" style="height:44px"></div>
+        <div class="bar" style="height:32px"></div>
+        <div class="bar" style="height:52px"></div>
+        <div class="bar" style="height:24px"></div>
+        <div class="bar" style="height:46px"></div>
+        <div class="bar" style="height:42px"></div>
+        <div class="bar" style="height:38px"></div>
+        <div class="bar" style="height:50px"></div>
+        <div class="bar" style="height:30px"></div>
+        <div class="bar" style="height:60px"></div>
+        <div class="bar" style="height:34px"></div>
+        <div class="bar" style="height:54px"></div>
+        <div class="bar" style="height:26px"></div>
+        <div class="bar" style="height:48px"></div>
+        <div class="bar" style="height:36px"></div>
+        <div class="bar" style="height:58px"></div>
+        <div class="bar" style="height:40px"></div>
+        <div class="bar" style="height:44px"></div>
+        <div class="bar" style="height:30px"></div>
+        <div class="bar" style="height:50px"></div>
+        <div class="bar" style="height:28px"></div>
+        <div class="bar" style="height:46px"></div>
+        <div class="bar" style="height:34px"></div>
+        <div class="bar" style="height:52px"></div>
+        <div class="bar" style="height:24px"></div>
+        <div class="bar" style="height:56px"></div>
+        <div class="bar" style="height:38px"></div>
+        <div class="bar" style="height:60px"></div>
+        <div class="bar" style="height:32px"></div>
+        <div class="bar" style="height:48px"></div>
+        <div class="bar" style="height:36px"></div>
+        <div class="bar" style="height:54px"></div>
+        <div class="bar" style="height:26px"></div>
+        <div class="bar" style="height:50px"></div>
+    </div>
+    <div class="card" id="card">
+        <h1 id="question">Will you come on a date with me? <span class="heart">❤️</span></h1>
+        <p class="subtitle" id="subtitle">I promise it’ll be worth saying yes 😉🔥”</p>
+        <p class="subtitle" id="subtitle">Choose an answer — don't be shy 😉</p>
+
+        <div class="btns" id="btns">
+            <button class="btn yes" id="yesBtn">Yes</button>
+            <button class="btn no" id="noBtn">No</button>
+        </div>
+
+        <div id="result" style="margin-top:18px"></div>
+    </div>
+
+    <!-- modal form -->
+    <div class="overlay" id="overlay">
+        <div class="modal" role="dialog" aria-modal="true">
+            <h2>Yayyy 🥰❤️ I’m really glad you said yes—can’t wait to spend some lovely time with you 😉✨</h2>
+            <form id="loveForm">
+                <div class="grid">
+                    <input name="name" placeholder="Your name" required>
+                    <input name="mobile" placeholder="Mobile" pattern="[0-9+\- ]*" required>
+                    <input name="u_email" type="email" placeholder="Your email" required>
+                    <input name="date" type="date" required>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <input name="time" type="time" required style="flex:1">
+                        <select name="ampm" required
+                            style="padding:8px;border-radius:8px;border:1px solid #ddd;background:#fff">
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </div>
+                    <input name="place" placeholder="Place you'd like to go" class="full" required>
+                    <textarea name="message" placeholder="A short message" rows="3" class="full" required></textarea>
+                </div>
+                <div class="actions">
+                    <button type="button" id="cancelBtn" class="btn no">Cancel</button>
+                    <button type="submit" class="btn yes">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
